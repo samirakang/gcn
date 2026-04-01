@@ -13,6 +13,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        heading: ['"Playfair Display"', 'serif'],
+        body: ['"Inter"', 'sans-serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -47,6 +51,21 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        gcn: {
+          navy: "hsl(var(--gcn-navy))",
+          "navy-light": "hsl(var(--gcn-navy-light))",
+          card: "hsl(var(--gcn-card))",
+          gold: "hsl(var(--gcn-gold))",
+          "gold-hover": "hsl(var(--gcn-gold-hover))",
+          "text-primary": "hsl(var(--gcn-text-primary))",
+          "text-secondary": "hsl(var(--gcn-text-secondary))",
+          "text-tertiary": "hsl(var(--gcn-text-tertiary))",
+          border: "hsl(var(--gcn-border))",
+          footer: "hsl(var(--gcn-footer))",
+          success: "hsl(var(--gcn-success))",
+          alert: "hsl(var(--gcn-alert))",
+          epc: "hsl(var(--gcn-epc))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -65,20 +84,12 @@ export default {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
       },
       animation: {

@@ -1,95 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 216 52% 10%;
+    --foreground: 38 33% 92%;
+    --card: 220 38% 15%;
+    --card-foreground: 38 33% 92%;
+    --popover: 220 38% 15%;
+    --popover-foreground: 38 33% 92%;
+    --primary: 42 53% 54%;
+    --primary-foreground: 216 52% 10%;
+    --secondary: 218 43% 14%;
+    --secondary-foreground: 38 33% 92%;
+    --muted: 216 30% 37%;
+    --muted-foreground: 215 24% 63%;
+    --accent: 42 53% 54%;
+    --accent-foreground: 216 52% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 38 33% 92%;
+    --border: 217 40% 20%;
+    --input: 217 40% 20%;
+    --ring: 42 53% 54%;
+    --radius: 6px;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* GCN Custom tokens */
+    --gcn-navy: 216 52% 10%;
+    --gcn-navy-light: 218 43% 14%;
+    --gcn-card: 220 38% 15%;
+    --gcn-gold: 42 53% 54%;
+    --gcn-gold-hover: 42 68% 62%;
+    --gcn-text-primary: 38 33% 92%;
+    --gcn-text-secondary: 215 24% 63%;
+    --gcn-text-tertiary: 216 22% 37%;
+    --gcn-border: 217 40% 20%;
+    --gcn-footer: 216 60% 6%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
+    /* Country colors */
+    --gcn-uae-green: 152 100% 32%;
+    --gcn-saudi-green: 152 100% 21%;
+    --gcn-qatar-maroon: 344 66% 33%;
+    --gcn-kuwait-red: 352 85% 44%;
+    --gcn-oman-red: 357 80% 47%;
+    --gcn-bahrain-red: 352 85% 44%;
+    --gcn-success: 157 70% 36%;
+    --gcn-alert: 38 88% 43%;
+    --gcn-epc: 222 70% 55%;
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
@@ -98,8 +65,150 @@ All colors MUST be HSL.
   * {
     @apply border-border;
   }
-
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .gcn-gold-border-gradient {
+    border: 1px solid hsl(var(--gcn-gold) / 0.2);
+  }
+
+  .gcn-card {
+    @apply bg-card border border-border rounded-md p-5 transition-all duration-200;
+  }
+  .gcn-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px hsl(var(--gcn-gold) / 0.06);
+  }
+
+  .gcn-pill {
+    @apply inline-flex items-center px-2.5 py-0.5 text-[11px] font-medium rounded-sm border;
+  }
+  .gcn-pill-award {
+    background: rgba(26,158,110,0.15);
+    color: #1A9E6E;
+    border-color: rgba(26,158,110,0.3);
+  }
+  .gcn-pill-tender {
+    background: rgba(212,144,10,0.15);
+    color: #D4900A;
+    border-color: rgba(212,144,10,0.3);
+  }
+  .gcn-pill-epc {
+    background: rgba(59,109,221,0.15);
+    color: #5B8DEF;
+    border-color: rgba(59,109,221,0.3);
+  }
+  .gcn-pill-update {
+    background: rgba(138,155,181,0.15);
+    color: #8A9BB5;
+    border-color: rgba(138,155,181,0.3);
+  }
+
+  .gcn-shimmer {
+    background: linear-gradient(135deg, rgba(201,168,76,0.03) 0%, transparent 60%);
+  }
+
+  .gcn-grid-pattern {
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .gcn-nav-link {
+    @apply relative text-[13px] font-body text-muted-foreground transition-colors duration-200;
+  }
+  .gcn-nav-link:hover {
+    color: hsl(var(--gcn-text-primary));
+  }
+  .gcn-nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-[1px] scale-x-0 origin-left transition-transform duration-200;
+    background: hsl(var(--gcn-gold));
+  }
+  .gcn-nav-link:hover::after {
+    @apply scale-x-100;
+  }
+
+  .gcn-gold-button {
+    @apply inline-flex items-center justify-center px-4 py-2 text-[13px] font-medium rounded-md border transition-all duration-200;
+    border-color: hsl(var(--gcn-gold));
+    color: hsl(var(--gcn-gold));
+    background: transparent;
+  }
+  .gcn-gold-button:hover {
+    background: hsl(var(--gcn-gold));
+    color: hsl(var(--gcn-navy));
+    transform: scale(1.02);
+  }
+
+  .gcn-gold-button-solid {
+    @apply inline-flex items-center justify-center px-6 py-3 text-[15px] font-semibold rounded-md transition-all duration-200;
+    background: hsl(var(--gcn-gold));
+    color: hsl(var(--gcn-navy));
+  }
+  .gcn-gold-button-solid:hover {
+    background: hsl(var(--gcn-gold-hover));
+    transform: scale(1.02);
+  }
+
+  .gcn-stat-value {
+    @apply font-heading text-[28px] font-bold;
+    color: hsl(var(--gcn-gold));
+  }
+
+  .gcn-section-header {
+    @apply flex items-center gap-3 mb-5;
+  }
+  .gcn-section-header h2 {
+    @apply text-lg font-heading;
+    color: hsl(var(--gcn-text-primary));
+  }
+  .gcn-section-header::after {
+    content: '';
+    @apply flex-1 h-px;
+    background: hsl(var(--gcn-gold) / 0.3);
+  }
+
+  .gcn-tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes ticker-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .gcn-ticker-scroll {
+    animation: ticker-scroll 30s linear infinite;
+  }
+  .gcn-ticker-scroll:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes pulse-badge {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  .gcn-pulse-badge {
+    animation: pulse-badge 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .gcn-filter-pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-body rounded-md transition-all duration-200 cursor-pointer whitespace-nowrap;
+    color: hsl(var(--gcn-text-secondary));
+    background: transparent;
+  }
+  .gcn-filter-pill:hover {
+    background: hsl(var(--gcn-border));
+  }
+  .gcn-filter-pill.active {
+    background: hsl(var(--gcn-gold));
+    color: hsl(var(--gcn-navy));
   }
 }
