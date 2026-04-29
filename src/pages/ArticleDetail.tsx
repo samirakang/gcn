@@ -1,12 +1,12 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ArticleCard from "@/components/ArticleCard";
 
 const relatedArticles = [
-  { headline: "Jubail Industrial City Phase 3 Contract Signed", value: "$1.4B", client: "RCJY", contractor: "Samsung Engineering", country: "Saudi Arabia", flag: "🇸🇦", category: "epc" as const, timeAgo: "2 hours ago", source: "MEED" },
-  { headline: "North Field LNG Expansion Package 4", value: "$2.8B", client: "QatarEnergy", contractor: "Technip Energies", country: "Qatar", flag: "🇶🇦", category: "epc" as const, timeAgo: "4 hours ago", source: "GCN Bureau" },
-  { headline: "Abu Dhabi Corniche Waterfront Phase 2", value: "$445M", client: "ADDC", contractor: "Arabtec-BESIX JV", country: "UAE", flag: "🇦🇪", category: "award" as const, timeAgo: "6 hours ago", source: "WAM" },
+  { slug: "jubail-industrial-city-phase-3-contract-signed", headline: "Jubail Industrial City Phase 3 Contract Signed", value: "$1.4B", client: "RCJY", contractor: "Samsung Engineering", country: "Saudi Arabia", flag: "🇸🇦", category: "epc" as const, timeAgo: "2 hours ago", source: "MEED" },
+  { slug: "north-field-lng-expansion-package-4", headline: "North Field LNG Expansion Package 4", value: "$2.8B", client: "QatarEnergy", contractor: "Technip Energies", country: "Qatar", flag: "🇶🇦", category: "epc" as const, timeAgo: "4 hours ago", source: "GCN Bureau" },
+  { slug: "abu-dhabi-corniche-waterfront-phase-2", headline: "Abu Dhabi Corniche Waterfront Phase 2", value: "$445M", client: "ADDC", contractor: "Arabtec-BESIX JV", country: "UAE", flag: "🇦🇪", category: "award" as const, timeAgo: "6 hours ago", source: "WAM" },
 ];
 
 const ArticleDetail = () => {
@@ -17,7 +17,7 @@ const ArticleDetail = () => {
       <article className="max-w-[900px] mx-auto px-4 py-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-[12px] font-body mb-6">
-          <Link to="/" className="text-primary hover:underline">Home</Link>
+          <Link href="/" className="text-primary hover:underline">Home</Link>
           <span className="text-gcn-text-tertiary">›</span>
           <span className="text-primary">Saudi Arabia</span>
           <span className="text-gcn-text-tertiary">›</span>

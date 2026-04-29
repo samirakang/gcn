@@ -1,0 +1,18 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/alerts/subscribe/route": "app/api/alerts/subscribe/route.js",
+  "/api/alerts/confirm/route": "app/api/alerts/confirm/route.js",
+  "/api/cron/fetch-feeds/route": "app/api/cron/fetch-feeds/route.js",
+  "/api/cron/send-alerts/route": "app/api/cron/send-alerts/route.js",
+  "/api/ticker/route": "app/api/ticker/route.js",
+  "/news.xml/route": "app/news.xml/route.js",
+  "/sitemap.xml/route": "app/sitemap.xml/route.js",
+  "/alerts/page": "app/alerts/page.js",
+  "/category/[type]/page": "app/category/[type]/page.js",
+  "/country/[name]/page/[page]/page": "app/country/[name]/page/[page]/page.js",
+  "/contractor/[slug]/page": "app/contractor/[slug]/page.js",
+  "/category/[type]/page/[page]/page": "app/category/[type]/page/[page]/page.js",
+  "/country/[name]/page": "app/country/[name]/page.js",
+  "/page": "app/page.js",
+  "/news/[slug]/page": "app/news/[slug]/page.js"
+}

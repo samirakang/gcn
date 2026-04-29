@@ -1,0 +1,141 @@
+{
+  "pages": {
+    "/_not-found/page": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/app/_not-found/page-0a3a944bf8150acf.js"
+    ],
+    "/not-found": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/619-f09bc47e24909021.js",
+      "static/chunks/app/not-found-fc825193730eec15.js"
+    ],
+    "/layout": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/css/068133b6df0d5673.css",
+      "static/chunks/720-693f8f34451e8bf7.js",
+      "static/chunks/app/layout-f787a11202833690.js"
+    ],
+    "/api/alerts/subscribe/route": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/app/api/alerts/subscribe/route-0a3a944bf8150acf.js"
+    ],
+    "/api/alerts/confirm/route": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/app/api/alerts/confirm/route-0a3a944bf8150acf.js"
+    ],
+    "/api/cron/fetch-feeds/route": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/app/api/cron/fetch-feeds/route-0a3a944bf8150acf.js"
+    ],
+    "/api/cron/send-alerts/route": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/app/api/cron/send-alerts/route-0a3a944bf8150acf.js"
+    ],
+    "/api/ticker/route": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/app/api/ticker/route-0a3a944bf8150acf.js"
+    ],
+    "/news.xml/route": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/app/news.xml/route-0a3a944bf8150acf.js"
+    ],
+    "/sitemap.xml/route": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/app/sitemap.xml/route-0a3a944bf8150acf.js"
+    ],
+    "/alerts/page": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/619-f09bc47e24909021.js",
+      "static/chunks/720-693f8f34451e8bf7.js",
+      "static/chunks/app/alerts/page-d571bfaba226164e.js"
+    ],
+    "/category/[type]/page": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/app/category/[type]/page-0a3a944bf8150acf.js"
+    ],
+    "/country/[name]/page/[page]/page": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/619-f09bc47e24909021.js",
+      "static/chunks/app/country/[name]/page/[page]/page-73fee843ef10b7de.js"
+    ],
+    "/contractor/[slug]/page": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/619-f09bc47e24909021.js",
+      "static/chunks/app/contractor/[slug]/page-73fee843ef10b7de.js"
+    ],
+    "/category/[type]/page/[page]/page": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/619-f09bc47e24909021.js",
+      "static/chunks/app/category/[type]/page/[page]/page-73fee843ef10b7de.js"
+    ],
+    "/country/[name]/page": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/app/country/[name]/page-0a3a944bf8150acf.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/619-f09bc47e24909021.js",
+      "static/chunks/720-693f8f34451e8bf7.js",
+      "static/chunks/app/page-a3d355b61c9a645c.js"
+    ],
+    "/news/[slug]/page": [
+      "static/chunks/webpack-4c61b45bea44cce4.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-483932fd5153cebd.js",
+      "static/chunks/main-app-43ad83c005b18cea.js",
+      "static/chunks/619-f09bc47e24909021.js",
+      "static/chunks/app/news/[slug]/page-73fee843ef10b7de.js"
+    ]
+  }
+}
