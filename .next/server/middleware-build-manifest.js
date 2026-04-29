@@ -1,1 +1,22 @@
-globalThis.__BUILD_MANIFEST={polyfillFiles:["static/chunks/polyfills-42372ed130431b0a.js"],devFiles:[],ampDevFiles:[],lowPriorityFiles:[],rootMainFiles:["static/chunks/webpack-4c61b45bea44cce4.js","static/chunks/4bd1b696-c023c6e3521b1417.js","static/chunks/255-483932fd5153cebd.js","static/chunks/main-app-43ad83c005b18cea.js"],rootMainFilesTree:{},pages:{"/ArticleDetail":["static/chunks/webpack-4c61b45bea44cce4.js","static/chunks/framework-a6e0b7e30f98059a.js","static/chunks/main-f337501b5e03e272.js","static/chunks/414-9ab0c48a2aec792a.js","static/chunks/pages/ArticleDetail-0e491508a44c84cf.js"],"/Index":["static/chunks/webpack-4c61b45bea44cce4.js","static/chunks/framework-a6e0b7e30f98059a.js","static/chunks/main-f337501b5e03e272.js","static/chunks/414-9ab0c48a2aec792a.js","static/chunks/pages/Index-8885f157c7fd0254.js"],"/NotFound":["static/chunks/webpack-4c61b45bea44cce4.js","static/chunks/framework-a6e0b7e30f98059a.js","static/chunks/main-f337501b5e03e272.js","static/chunks/pages/NotFound-f7c568b96ddb8347.js"],"/TenderAlerts":["static/chunks/webpack-4c61b45bea44cce4.js","static/chunks/framework-a6e0b7e30f98059a.js","static/chunks/main-f337501b5e03e272.js","static/chunks/414-9ab0c48a2aec792a.js","static/chunks/pages/TenderAlerts-d886326be872056c.js"],"/_app":["static/chunks/webpack-4c61b45bea44cce4.js","static/chunks/framework-a6e0b7e30f98059a.js","static/chunks/main-f337501b5e03e272.js","static/chunks/pages/_app-c0ee45b59225b19e.js"],"/_error":["static/chunks/webpack-4c61b45bea44cce4.js","static/chunks/framework-a6e0b7e30f98059a.js","static/chunks/main-f337501b5e03e272.js","static/chunks/pages/_error-76cc6b105d9ffa16.js"]},ampFirstPages:[]},globalThis.__BUILD_MANIFEST.lowPriorityFiles=["/static/"+process.env.__NEXT_BUILD_ID+"/_buildManifest.js",,"/static/"+process.env.__NEXT_BUILD_ID+"/_ssgManifest.js"];
+globalThis.__BUILD_MANIFEST = {
+  "polyfillFiles": [
+    "static/chunks/polyfills.js"
+  ],
+  "devFiles": [],
+  "ampDevFiles": [],
+  "lowPriorityFiles": [],
+  "rootMainFiles": [
+    "static/chunks/webpack.js",
+    "static/chunks/main-app.js"
+  ],
+  "rootMainFilesTree": {},
+  "pages": {
+    "/_app": []
+  },
+  "ampFirstPages": []
+};
+globalThis.__BUILD_MANIFEST.lowPriorityFiles = [
+"/static/" + process.env.__NEXT_BUILD_ID + "/_buildManifest.js",
+,"/static/" + process.env.__NEXT_BUILD_ID + "/_ssgManifest.js",
+
+];
