@@ -1,11 +1,1 @@
-{
-  "version": 4,
-  "routes": {},
-  "dynamicRoutes": {},
-  "notFoundRoutes": [],
-  "preview": {
-    "previewModeId": "d64ea57f7f2a8e500eb7b9d7ae48ad11",
-    "previewModeSigningKey": "12aa8ffa6dd43a501965628be34cf79ce96e90a0b1feae24281042f8388ffd7c",
-    "previewModeEncryptionKey": "8ca6bc322d77ec37f43f897e6e8c92027be02689d7180cac9413c586947d829d"
-  }
-}
+{"version":4,"routes":{"/news/saudi-arabia-events-hub-push-on-track-despite-disruptions":{},"/news/startup-wrap-mena-startups-draw-capital-as-ai-bets-continue-":{},"/news/saudi-arabia-awards-490m-museum-contract-at-63-2bn-diriyah-p":{},"/news/saudi-arabia-samoca-490m-construction-contract-award":{},"/news/diriyah-company-awards-490m-samoca-museum-contract":{},"/news/kuwait-airways-signs-kwd-33-5-million-it-infrastructure-cont":{},"/news/diriyah-company-awards-490-million-construction-contract-for":{},"/news/hassan-allam-and-albawani-jv-awarded-490m-contract-for-saudi":{},"/news/saudi-arabia-awards-490-million-contract-for-national-contem":{},"/news/diriyah-awards-490m-samoca-museum-contract-saudi":{},"/news/diriyah-company-awards-490m-saudi-museum-contract":{},"/news/royal-diriyah-opera-house-to-strengthen-saudi-arabia-s-visio":{},"/news/diriyah-490m-museum-contract-saudi-construction-boom":{},"/news/asas-makeen-secures-al-hada-promenade-contract-saudi":{},"/news/saudi-awards-490m-museum-contract-as-63-2bn-diriyah-project-":{},"/news/saudi-egyptian-jv-awarded-490mln-museum-contract-in-diriyah-":{},"/news/qatar-invites-bids-for-power-transmission-system-middle-east":{},"/news/the-railway-project-between-oman-and-the-united-arab-emirate":{},"/news/steel-construction-projects-lead-519mln-industrial-push-in-o":{},"/news/20-medical-factories-operational-18-projects-under-construct":{}},"dynamicRoutes":{"/news/[slug]":{"dataRoute":null,"dataRouteRegex":null,"fallback":null,"fallbackRevalidate":false,"fallbackSourceRoute":"/news/[slug]","routeRegex":"^\\/news\\/([^/]+?)(?:\\/)?$","allowHeader":[]}},"notFoundRoutes":[],"preview":{"previewModeId":"d64ea57f7f2a8e500eb7b9d7ae48ad11","previewModeSigningKey":"12aa8ffa6dd43a501965628be34cf79ce96e90a0b1feae24281042f8388ffd7c","previewModeEncryptionKey":"8ca6bc322d77ec37f43f897e6e8c92027be02689d7180cac9413c586947d829d"}}
