@@ -155,6 +155,138 @@ export type Database = {
         };
         Update: Partial<Database["public"]["Tables"]["alert_subscriptions"]["Insert"]>;
       };
+      external_news_sources: {
+        Row: {
+          id: string;
+          source_name: string;
+          source_url: string;
+          category: string;
+          is_active: boolean;
+          last_fetched: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          source_name: string;
+          source_url: string;
+          category?: string;
+          is_active?: boolean;
+          last_fetched?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["external_news_sources"]["Insert"]>;
+      };
+      external_news_items: {
+        Row: {
+          id: string;
+          title: string;
+          excerpt: string | null;
+          original_url: string;
+          source_name: string;
+          category: string;
+          published_at: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          excerpt?: string | null;
+          original_url: string;
+          source_name: string;
+          category?: string;
+          published_at: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["external_news_items"]["Insert"]>;
+      };
+      admin_profiles: {
+        Row: {
+          id: string;
+          user_id: string;
+          role: "admin" | "editor";
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          role?: "admin" | "editor";
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["admin_profiles"]["Insert"]>;
+      };
+      sponsors: {
+        Row: {
+          id: string;
+          name: string;
+          description: string | null;
+          logo_url: string | null;
+          website_url: string | null;
+          display_order: number;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          description?: string | null;
+          logo_url?: string | null;
+          website_url?: string | null;
+          display_order?: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["sponsors"]["Insert"]>;
+      };
+      homepage_announcements: {
+        Row: {
+          id: string;
+          title: string | null;
+          message: string | null;
+          button_text: string | null;
+          button_url: string | null;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title?: string | null;
+          message?: string | null;
+          button_text?: string | null;
+          button_url?: string | null;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["homepage_announcements"]["Insert"]>;
+      };
+      homepage_settings: {
+        Row: {
+          id: string;
+          primary_button_text: string | null;
+          primary_button_url: string | null;
+          secondary_button_text: string | null;
+          secondary_button_url: string | null;
+          editors_note_title: string | null;
+          editors_note_body: string | null;
+          editors_note_active: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          primary_button_text?: string | null;
+          primary_button_url?: string | null;
+          secondary_button_text?: string | null;
+          secondary_button_url?: string | null;
+          editors_note_title?: string | null;
+          editors_note_body?: string | null;
+          editors_note_active?: boolean;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["homepage_settings"]["Insert"]>;
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
