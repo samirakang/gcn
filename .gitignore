@@ -8,6 +8,9 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.next
+# Legacy duplicate; canonical App Router lives in /app
+src/app/
 dist
 dist-ssr
 *.local
