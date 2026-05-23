@@ -4,13 +4,19 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ArticleCard from "@/components/ArticleCard";
 import { countryFlagMap, countryLabelMap, formatUsd } from "@/lib/news";
-import { supabase } from "@/lib/supabase";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 
 export const revalidate = 300;
 
 export async function generateStaticParams() {
-  const { data } = await supabase.from("articles").select("slug").eq("is_published", true);
-  return (data ?? []).map((a) => ({ slug: a.slug }));
+  if (!isSupabaseConfigured()) return [];
+
+  try {
+    const { data } = await supabase.from("articles").select("slug").eq("is_published", true);
+    return (data ?? []).map((a) => ({ slug: a.slug }));
+  } catch {
+    return [];
+  }
 }
 
 async function getArticle(slug: string) {

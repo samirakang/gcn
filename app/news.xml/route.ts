@@ -1,15 +1,29 @@
-import { supabase } from "@/lib/supabase";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 
 export async function GET() {
   const since = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
-  const { data: articles } = await supabase
-    .from("articles")
-    .select("slug,title,country,published_at")
-    .eq("is_published", true)
-    .gte("published_at", since)
-    .order("published_at", { ascending: false });
+  let articles: {
+    slug: string;
+    title: string;
+    country: string | null;
+    published_at: string;
+  }[] = [];
 
-  const urls = (articles ?? [])
+  if (isSupabaseConfigured()) {
+    try {
+      const { data } = await supabase
+        .from("articles")
+        .select("slug,title,country,published_at")
+        .eq("is_published", true)
+        .gte("published_at", since)
+        .order("published_at", { ascending: false });
+      articles = data ?? [];
+    } catch {
+      articles = [];
+    }
+  }
+
+  const urls = articles
     .map(
       (a) => `
   <url>

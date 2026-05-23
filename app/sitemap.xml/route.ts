@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 
 export const revalidate = 3600;
 
@@ -25,13 +25,21 @@ const categoryUrls = [
 const staticUrls = ["/", "/about", "/editorial-policy", "/contact", "/alerts"];
 
 export async function GET() {
-  const { data: articles } = await supabase
-    .from("articles")
-    .select("slug,published_at")
-    .eq("is_published", true)
-    .order("published_at", { ascending: false });
+  let articles: { slug: string; published_at: string }[] = [];
+  if (isSupabaseConfigured()) {
+    try {
+      const { data } = await supabase
+        .from("articles")
+        .select("slug,published_at")
+        .eq("is_published", true)
+        .order("published_at", { ascending: false });
+      articles = data ?? [];
+    } catch {
+      articles = [];
+    }
+  }
 
-  const articleXml = (articles ?? [])
+  const articleXml = articles
     .map(
       (a) => `
   <url>

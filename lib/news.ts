@@ -51,11 +51,15 @@ export function formatUsd(value: number | null): string {
 }
 
 export async function getLatestArticles(limit = 8): Promise<Article[]> {
-  const { data } = await supabase
-    .from("articles")
-    .select("*")
-    .eq("is_published", true)
-    .order("published_at", { ascending: false })
-    .limit(limit);
-  return data ?? [];
+  try {
+    const { data } = await supabase
+      .from("articles")
+      .select("*")
+      .eq("is_published", true)
+      .order("published_at", { ascending: false })
+      .limit(limit);
+    return data ?? [];
+  } catch {
+    return [];
+  }
 }

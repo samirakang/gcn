@@ -12,18 +12,39 @@ function getServiceRoleKey(): string {
   return process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
 }
 
-const supabaseUrl = getSupabaseUrl();
-const supabaseAnonKey = getSupabaseAnonKey();
+export function isSupabaseConfigured(): boolean {
+  return Boolean(getSupabaseUrl() && getSupabaseAnonKey());
+}
+
+let anonClient: SupabaseClient | undefined;
+
+function getAnonClient(): SupabaseClient {
+  if (anonClient) return anonClient;
+
+  const url = getSupabaseUrl();
+  const key = getSupabaseAnonKey();
+  if (!url || !key) {
+    throw new Error(
+      "Missing NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY"
+    );
+  }
+
+  anonClient = createClient(url, key);
+  return anonClient;
+}
 
 /**
  * Typed Supabase client (anon key) for use in the app — browser or server components
- * that should respect RLS. Configure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY
- * (or VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY for Vite).
+ * that should respect RLS. Configure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.
+ * Lazily initialized so API routes can be collected at build time without env vars.
  */
-export const supabase: SupabaseClient = createClient(
-  supabaseUrl,
-  supabaseAnonKey
-);
+export const supabase: SupabaseClient = new Proxy({} as SupabaseClient, {
+  get(_target, prop, receiver) {
+    const client = getAnonClient();
+    const value = Reflect.get(client, prop, receiver);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});
 
 /**
  * Server-side client for API routes, cron, and scripts — uses the service role key and bypasses RLS.

@@ -13,7 +13,7 @@ import SponsorSection from "@/components/SponsorSection";
 import ConfirmedToast from "@/components/ConfirmedToast";
 import { getHomepageCmsData } from "@/lib/homepage-cms";
 import { countryFlagMap, countryLabelMap, formatUsd, getLatestArticles } from "@/lib/news";
-import { supabase } from "@/lib/supabase";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { Suspense } from "react";
 
 export const revalidate = 300;
@@ -33,23 +33,38 @@ export default async function HomePage() {
   weekAgo.setDate(weekAgo.getDate() - 7);
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
 
-  const [{ data: todayData }, { data: weekData }, { data: countryCounts }, { data: monthData }] = await Promise.all([
-    supabase.from("articles").select("contract_value_usd").eq("is_published", true).gte("published_at", today),
-    supabase.from("articles").select("contract_value_usd").eq("is_published", true).gte("published_at", weekAgo.toISOString()),
-    supabase.from("articles").select("country").eq("is_published", true).gte("published_at", weekAgo.toISOString()),
-    supabase.from("articles").select("country, contract_value_usd").eq("is_published", true).gte("published_at", monthStart),
-  ]);
+  let todayData: { contract_value_usd: number | null }[] = [];
+  let weekData: { contract_value_usd: number | null }[] = [];
+  let countryCounts: { country: string | null }[] = [];
+  let monthData: { country: string | null; contract_value_usd: number | null }[] = [];
 
-  const totalToday = (todayData ?? []).reduce((s, a) => s + (a.contract_value_usd ?? 0), 0);
-  const totalWeek = (weekData ?? []).reduce((s, a) => s + (a.contract_value_usd ?? 0), 0);
-  const largestDeal = (weekData ?? []).reduce((m, a) => Math.max(m, a.contract_value_usd ?? 0), 0);
-  const countryCounter = (countryCounts ?? []).reduce<Record<string, number>>((acc, item) => {
+  if (isSupabaseConfigured()) {
+    try {
+      const results = await Promise.all([
+        supabase.from("articles").select("contract_value_usd").eq("is_published", true).gte("published_at", today),
+        supabase.from("articles").select("contract_value_usd").eq("is_published", true).gte("published_at", weekAgo.toISOString()),
+        supabase.from("articles").select("country").eq("is_published", true).gte("published_at", weekAgo.toISOString()),
+        supabase.from("articles").select("country, contract_value_usd").eq("is_published", true).gte("published_at", monthStart),
+      ]);
+      todayData = results[0].data ?? [];
+      weekData = results[1].data ?? [];
+      countryCounts = results[2].data ?? [];
+      monthData = results[3].data ?? [];
+    } catch {
+      // Supabase unavailable during build or runtime — render with empty stats.
+    }
+  }
+
+  const totalToday = todayData.reduce((s, a) => s + (a.contract_value_usd ?? 0), 0);
+  const totalWeek = weekData.reduce((s, a) => s + (a.contract_value_usd ?? 0), 0);
+  const largestDeal = weekData.reduce((m, a) => Math.max(m, a.contract_value_usd ?? 0), 0);
+  const countryCounter = countryCounts.reduce<Record<string, number>>((acc, item) => {
     const key = item.country ?? "other";
     acc[key] = (acc[key] ?? 0) + 1;
     return acc;
   }, {});
   const mostActive = Object.entries(countryCounter).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "other";
-  const monthByCountry = (monthData ?? []).reduce<Record<string, number>>((acc, item) => {
+  const monthByCountry = monthData.reduce<Record<string, number>>((acc, item) => {
     const key = item.country ?? "other";
     acc[key] = (acc[key] ?? 0) + (item.contract_value_usd ?? 0);
     return acc;
