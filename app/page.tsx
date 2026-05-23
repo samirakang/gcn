@@ -1,11 +1,17 @@
 import ArticleCard from "@/components/ArticleCard";
 import BreakingTicker from "@/components/BreakingTicker";
+import EditorsNote from "@/components/EditorsNote";
 import FilterBar from "@/components/FilterBar";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
+import HomepageAnnouncementBanner from "@/components/HomepageAnnouncement";
+import HomepageCta from "@/components/HomepageCta";
 import Navbar from "@/components/Navbar";
+import RegionalMarketWatch from "@/components/RegionalMarketWatch";
 import Sidebar from "@/components/Sidebar";
+import SponsorSection from "@/components/SponsorSection";
 import ConfirmedToast from "@/components/ConfirmedToast";
+import { getHomepageCmsData } from "@/lib/homepage-cms";
 import { countryFlagMap, countryLabelMap, formatUsd, getLatestArticles } from "@/lib/news";
 import { supabase } from "@/lib/supabase";
 import { Suspense } from "react";
@@ -20,7 +26,7 @@ function mapCategory(category: string | null): "award" | "tender" | "epc" | "upd
 }
 
 export default async function HomePage() {
-  const articles = await getLatestArticles(8);
+  const [articles, cms] = await Promise.all([getLatestArticles(8), getHomepageCmsData()]);
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString();
   const weekAgo = new Date(now);
@@ -78,6 +84,7 @@ export default async function HomePage() {
         topCountry={`${countryFlagMap[top?.country ?? "other"]} ${countryLabelMap[top?.country ?? "other"]}`}
         topAwarded={top ? new Date(top.published_at).toLocaleDateString() : "N/A"}
       />
+      <HomepageAnnouncementBanner announcement={cms.announcement} />
       <FilterBar />
       <div className="max-w-[1400px] mx-auto px-4 lg:px-8 py-8">
         <div className="flex flex-col lg:flex-row gap-8">
@@ -113,6 +120,10 @@ export default async function HomePage() {
           </div>
         </div>
       </div>
+      <RegionalMarketWatch items={cms.externalNews} />
+      <EditorsNote settings={cms.settings} />
+      <HomepageCta settings={cms.settings} />
+      <SponsorSection sponsors={cms.sponsors} />
       <Footer />
     </div>
   );

@@ -8,7 +8,7 @@ export default function HomepageAnnouncementBanner({ announcement }: Props) {
   if (!announcement?.is_active || !announcement.title) return null;
 
   return (
-    <section className="bg-gcn-navy-light border-y border-border">
+    <section className="bg-secondary border-y border-border">
       <div className="max-w-[1400px] mx-auto px-4 lg:px-8 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h2 className="font-heading text-[18px] text-primary mb-1">{announcement.title}</h2>

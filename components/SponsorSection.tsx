@@ -23,8 +23,8 @@ export default function SponsorSection({ sponsors }: Props) {
                   className="w-14 h-14 object-contain rounded bg-background/50"
                 />
               ) : (
-                <div className="w-14 h-14 rounded bg-border flex items-center justify-center text-[10px] text-gcn-text-tertiary">
-                  Logo
+                <div className="w-14 h-14 rounded bg-border/60 flex items-center justify-center font-heading text-[18px] text-primary shrink-0">
+                  {sponsor.name.charAt(0)}
                 </div>
               )}
               <div className="min-w-0 flex-1">
